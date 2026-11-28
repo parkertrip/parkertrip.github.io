@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turkey Tango</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦃</text></svg>">
+<style>
+:root{--bg:#fff6e8;--bg2:#ffe9cc;--card:#fff;--ink:#35190a;--mute:#7c5b45;--accent:#d9480f;--accent2:#f59f00;--line:#f0d9bd;--on:#fff;--shadow:0 6px 24px rgba(120,60,10,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#1a0f08;--bg2:#2b1809;--card:#2a1a0f;--ink:#fbeedd;--mute:#c9a88c;--accent:#ff8a4c;--accent2:#ffc247;--line:#47301f;--on:#1a0f08;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;font-family:system-ui,sans-serif}
+nav b{font-family:Georgia,serif;font-size:19px}
+nav div a{margin-left:18px;text-decoration:none;color:var(--mute);font-weight:600;font-size:14px}
+nav div a:hover{color:var(--accent)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:70px 20px 80px;background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%)}
+.bird{font-size:96px;line-height:1;display:inline-block;animation:tango 2.2s ease-in-out infinite}
+@keyframes tango{0%,100%{transform:rotate(-9deg) translateX(-10px)}50%{transform:rotate(9deg) translateX(10px)}}
+.leaf{position:absolute;top:-30px;font-size:26px;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px) rotate(360deg)}}
+h1{font-size:clamp(48px,11vw,104px);margin:6px 0 0;letter-spacing:-3px;line-height:.95}
+h1 span{color:var(--accent);font-style:italic}
+.tag{color:var(--mute);font-size:19px;margin:16px auto 28px;max-width:520px}
+.btn{display:inline-block;font-family:system-ui,sans-serif;font-weight:700;background:var(--accent);color:var(--on);padding:14px 30px;border-radius:999px;text-decoration:none;font-size:16px;margin:4px;border:2px solid var(--accent);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.alt{background:transparent;color:var(--accent)}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-family:system-ui,sans-serif;font-size:14px}
+.pills span{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:999px;color:var(--mute)}
+section{padding:54px 0 10px}
+h2{font-size:36px;margin:0 0 6px;letter-spacing:-1px}
+.sub{color:var(--mute);margin:0 0 24px}
+.songs{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.songs li{counter-increment:s;display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;transition:transform .15s,box-shadow .15s}
+.songs li:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.songs li::before{content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font:700 17px system-ui,sans-serif;display:grid;place-items:center}
+.songs .i{flex:1}
+.t{font-weight:700;font-size:19px}
+.a{color:var(--mute);font-size:14px}
+.songs a.l{font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--accent)}
+.songs a.l:hover{border-color:var(--accent)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.p{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:transform .15s,box-shadow .15s}
+.p:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px system-ui,sans-serif}
+.p b{display:block;font-size:17px;line-height:1.2}
+.p i{font-family:system-ui,sans-serif;font-style:normal;color:var(--mute);font-size:13px}
+.p.dir{border-color:var(--accent);background:linear-gradient(135deg,var(--card),var(--bg2))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.panel .people{margin-top:4px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;font-family:system-ui,sans-serif;font-size:13px;color:var(--mute)}
+.bar button{font:700 13px system-ui,sans-serif;background:none;border:1.5px solid var(--line);color:var(--accent);padding:6px 14px;border-radius:999px;cursor:pointer}
+.bar button:hover{border-color:var(--accent)}
+.count{font-family:system-ui,sans-serif;font-size:15px;background:var(--accent);color:var(--on);border-radius:999px;padding:2px 12px;vertical-align:middle}
+.empty{text-align:center;padding:26px 10px;color:var(--mute);font-family:system-ui,sans-serif}
+.empty .big{font-size:44px}
+.sk{height:74px;border-radius:16px;background:linear-gradient(90deg,var(--line),var(--bg2),var(--line));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.bird,.leaf,.sk{animation:none}.rv{opacity:1;transform:none}}
+footer{text-align:center;color:var(--mute);font-family:system-ui,sans-serif;font-size:13px;padding:60px 0 44px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>🦃 Turkey Tango</b><div><a href="#setlist">Setlist</a><a href="#cast">Cast</a><a href="#signed">Signed up</a><a href="#signup">Join</a></div></div></nav>
+
+<header class="hero">
+  <div id="leaves" aria-hidden="true"></div>
+  <div class="bird" aria-hidden="true">🦃</div>
+  <h1>Turkey <span>Tango</span></h1>
+  <p class="tag">A live show packed with music, moves, and a whole lot of gobble.</p>
+  <a class="btn" href="https://forms.gle/tR7XTmgPT1nhe9pf9" target="_blank" rel="noopener">Sign up now</a>
+  <a class="btn alt" href="#setlist">See the songs</a>
+  <div class="pills"><span>🎶 6 songs</span><span>💃 Dance show</span><span>🍂 Everyone welcome</span></div>
+</header>
+
+<main class="wrap">
+<section id="setlist" class="rv">
+  <h2>The Setlist</h2>
+  <p class="sub">Six songs, one unforgettable show.</p>
+  <ol class="songs" id="songs"></ol>
+</section>
+
+<section id="cast" class="rv">
+  <h2>The Cast</h2>
+  <p class="sub">The crew bringing Turkey Tango to life.</p>
+  <div class="people" id="crew"></div>
+</section>
+
+<section id="signed" class="rv">
+  <h2>Signed Up <span class="count" id="n" hidden></span></h2>
+  <p class="sub">Everyone who filled out the form. Emails stay private, only names and nicknames show here.</p>
+  <div class="panel">
+    <div id="list"><div class="sk"></div></div>
+    <div class="bar"><span id="status">Loading sign-ups…</span><button id="refresh" type="button">↻ Refresh</button></div>
+  </div>
+</section>
+
+<section id="signup" class="rv" style="padding-bottom:20px">
+  <div class="panel" style="text-align:center;padding:40px 20px">
+    <h2>Ready to tango?</h2>
+    <p class="sub">It takes under a minute: your name, email and an optional nickname.</p>
+    <a class="btn" href="https://forms.gle/tR7XTmgPT1nhe9pf9" target="_blank" rel="noopener">Open the sign-up form</a>
+  </div>
+</section>
+</main>
+
+<footer>🦃 Turkey Tango · see you on the dance floor</footer>
+
+<script>
+var SHEET_ID="1UNad3ATi-WQlTwe2QUPAxRDfTS3X9ciphR7iabkprRU", GID="738764337";
+// Optional but most reliable: in the sheet go to File > Share > Publish to web > CSV,
+// then paste the link it gives you between the quotes below.
+var PUBLISHED_CSV="";
+// Only the Full name and Nickname columns (C, D) are requested, so emails are never downloaded.
+var GVIZ="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&gid="+GID+"&tq="+encodeURIComponent("select C,D");
+var URLS=[PUBLISHED_CSV,GVIZ,
+ "https://api.allorigins.win/raw?url="+encodeURIComponent(GVIZ),
+ "https://corsproxy.io/?url="+encodeURIComponent(GVIZ)].filter(Boolean);
+
+var SONGS=[["Miles On It","Marshmello & Kane Brown"],["House of Memories","Panic! At The Disco"],["Lush Life","Zara Larsson"],["Follow The Light","From the David soundtrack"],["The Nights","Avicii"],["Gobble Gobble","Matthew West"]];
+var CREW=[["Parker","Director"],["Elle","Assistant Director · Dancer"],["Ciena","Elle’s Assistant · Dancer"],["Easton","Dancer"],["Sloane","Dancer"]];
+var COLORS=["#d9480f","#e8590c","#f08c00","#c2255c","#7048e8","#2b8a3e","#1971c2","#a61e4d"];
+
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function color(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return COLORS[h%COLORS.length]}
+function person(name,sub,cls){
+ var p=el("div","p"+(cls?" "+cls:""));
+ var a=el("div","av",(name.trim()[0]||"?").toUpperCase());a.style.background=color(name);
+ var t=el("div");t.appendChild(el("b",null,name));if(sub)t.appendChild(el("i",null,sub));
+ p.appendChild(a);p.appendChild(t);return p}
+
+SONGS.forEach(function(s){
+ var li=el("li"),i=el("div","i");
+ i.appendChild(el("div","t",s[0]));i.appendChild(el("div","a sans",s[1]));
+ var a=el("a","l","Listen ↗");a.href="https://www.youtube.com/results?search_query="+encodeURIComponent(s[0]+" "+s[1].replace("From the ",""));a.target="_blank";a.rel="noopener";
+ li.appendChild(i);li.appendChild(a);document.getElementById("songs").appendChild(li)});
+CREW.forEach(function(c,i){document.getElementById("crew").appendChild(person(c[0],c[1],i==0?"dir":""))});
+
+function parseCSV(t){var r=[],row=[],c="",q=false;for(var i=0;i<t.length;i++){var ch=t[i];
+ if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+ else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}
+ else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;row.push(c);r.push(row);row=[];c=""}
+ else c+=ch}
+ if(c||row.length){row.push(c);r.push(row)}return r}
+function toPeople(text){
+ var rows=parseCSV(text).filter(function(x){return x.join("").trim()});
+ if(!rows.length)return [];
+ var h=rows[0].map(function(x){return x.trim().toLowerCase()});
+ var ni=h.findIndex(function(x){return x.indexOf("full name")>-1||x==="name"});
+ var ki=h.findIndex(function(x){return x.indexOf("nickname")>-1});
+ var two=h.length<=2;
+ if(ni<0)ni=two?0:2; if(ki<0)ki=two?1:3;
+ return rows.slice(1).map(function(x){return{name:(x[ni]||"").trim(),nick:(x[ki]||"").trim()}}).filter(function(x){return x.name})}
+
+function render(list){
+ var box=document.getElementById("list");box.innerHTML="";
+ var n=document.getElementById("n");n.hidden=!list.length;n.textContent=list.length;
+ if(!list.length){var e=el("div","empty");e.appendChild(el("div","big","🦃"));e.appendChild(el("div",null,"No sign-ups yet. Be the first to join the tango!"));box.appendChild(e);return}
+ var g=el("div","people");
+ list.forEach(function(p){g.appendChild(person(p.name,p.nick?"“"+p.nick+"”":""))});
+ box.appendChild(g)}
+
+async function load(){
+ var st=document.getElementById("status");
+ for(var u of URLS){
+  try{
+   var res=await fetch(u,{cache:"no-store"});
+   if(!res.ok)continue;
+   var text=await res.text();
+   if(text.trim().charAt(0)==="<")continue;
+   render(toPeople(text));
+   st.textContent="Live from the sign-up sheet · updated "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+   return;
+  }catch(e){}
+ }
+ document.getElementById("list").innerHTML="";
+ document.getElementById("list").appendChild(el("div","empty","Couldn’t reach the sheet right now. Make sure it’s shared as “Anyone with the link can view”, or add a Publish to web link (see the note in the code)."));
+ st.textContent="Not connected"}
+document.getElementById("refresh").onclick=load;
+load();setInterval(load,30000);
+
+// falling leaves
+var lv=document.getElementById("leaves"),em=["🍂","🍁","🪶"];
+for(var i=0;i<12;i++){var l=el("span","leaf",em[i%3]);l.style.left=(i*8.5+Math.random()*4)+"%";l.style.animationDuration=(7+Math.random()*7)+"s";l.style.animationDelay=(-Math.random()*10)+"s";lv.appendChild(l)}
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll(".rv").forEach(function(x){io.observe(x)});
+</script>
+</body>
+</html>
